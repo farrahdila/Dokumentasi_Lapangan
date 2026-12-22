@@ -1,31 +1,32 @@
 import 'package:flutter/material.dart';
 
-/// Tampilan saat galeri belum memiliki foto.
 class EmptyState extends StatelessWidget {
   const EmptyState({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return const Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: EdgeInsets.all(24),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.photo_camera_outlined,
+              Icons.photo_library_outlined,
               size: 72,
-              color: Theme.of(context).colorScheme.primary,
+              color: Colors.grey,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 12),
             Text(
               'Belum ada foto dokumentasi',
-              style: Theme.of(context).textTheme.titleMedium,
-              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-            const SizedBox(height: 8),
-            const Text(
-              'Ketuk tombol + untuk mengambil foto dari kamera '
-              'atau memilih foto dari galeri.',
+            SizedBox(height: 6),
+            Text(
+              'Ambil foto menggunakan kamera atau pilih dari galeri.',
               textAlign: TextAlign.center,
             ),
           ],
